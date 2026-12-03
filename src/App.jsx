@@ -563,228 +563,113 @@ function RoiSlide({ go }) {
   const roiKpis = [
     {
       color: '#3dd6a5',
-      category: 'Desarrollo a Medida',
       icon: '💼',
       value: 55000,
       prefix: '+$',
       suffix: ' USD',
-      equiv: '≈ $65.000.000 ARS',
-      title: 'Ahorro en Fábricas de Software',
-      desc: 'Costo promedio de mercado para diseñar, programar e integrar 30 plataformas web, móviles y tótems.',
-      tag: '100% In-House sin Deuda',
+      title: 'Desarrollo In-House',
+      sub: '30 plataformas propias',
     },
     {
       color: '#ffb020',
-      category: 'Licencias & SaaS',
       icon: '🛡️',
       value: 5400,
       prefix: '+$',
       suffix: ' USD/año',
-      equiv: '≈ $450 USD mensuales',
-      title: 'Suscripciones SaaS Eliminadas',
-      desc: 'Cartelería local por local (ScreenFlow), envíos masivos (MultiMail) y protocolos de cata (INF-D003).',
-      tag: '$0 de Gasto Recurrente',
+      title: 'Cero SaaS',
+      sub: '$0 en licencias mensuales',
     },
     {
       color: '#38bdf8',
-      category: 'Tiempo Operativo',
       icon: '⚡',
       value: 2400,
       prefix: '+',
       suffix: ' hs/año',
-      equiv: '≈ 200 hs de trabajo / mes',
-      title: 'Horas de Personal Optimizadas',
-      desc: 'Facturación B2B automática (IAE), respuesta inicial (AutoAnswers) y reportes de planta central.',
-      tag: 'Productividad Automatizada',
+      title: 'Horas Ahorradas',
+      sub: '~200 hs/mes automatizadas',
     },
     {
       color: '#ff4d4d',
-      category: 'Time-to-Market',
       icon: '🚀',
       value: 3,
       prefix: '',
       suffix: 'x',
-      equiv: '1 a 3 semanas por entrega',
-      title: 'Agilidad de Despliegue en Vivo',
-      desc: 'Frente a 3 a 6 meses de licitaciones, burocracia de contratos y demoras de proveedores externos.',
-      tag: 'Soporte Directo Inmediato',
+      title: 'Más Rápido',
+      sub: 'Entregas en 1 a 3 semanas',
     },
   ];
 
   return (
-    <section className="slide roi-slide">
+    <section className="slide roi-slide roi-projector">
       <header className="roi-header">
-        <div className="brand-badge">
-          <span className="brand-dot-pulse">
-            <span className="brand-dot-core" style={{ background: '#3dd6a5', boxShadow: '0 0 8px #3dd6a5' }} />
-            <span className="brand-dot-ring" style={{ background: 'rgba(61, 214, 165, 0.45)' }} />
-          </span>
-          <span className="brand-badge-company">Mi Gusto</span>
-          <span className="brand-badge-divider">·</span>
-          <span className="brand-badge-label">Eficiencia Financiera & Retorno de Inversión</span>
-        </div>
         <h1>
-          Retorno de Inversión (ROI) <span>& Ahorro Directo</span>
+          Retorno <span>& Ahorro</span>
         </h1>
-        <p className="lead">
-          Cómo el desarrollo 100% in-house transformó costos operativos externos en activos tecnológicos propios, alta rentabilidad y soberanía digital.
-        </p>
       </header>
 
-      {/* 4 Métricas de Gran Impacto */}
-      <div className="roi-grid-kpis">
+      <div className="roi-clean-grid">
         {roiKpis.map((kpi, idx) => (
           <motion.article
             key={idx}
-            className="roi-kpi-card"
+            className="roi-clean-card"
             style={{ '--c': kpi.color }}
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.08 + idx * 0.07, ease: [0.16, 1, 0.3, 1] }}
             onMouseEnter={() => playSfx('hover')}
           >
-            <div>
-              <div className="roi-card-top">
-                <span className="roi-category-badge">
-                  <span>●</span> {kpi.category}
-                </span>
-                <div className="roi-card-icon">{kpi.icon}</div>
-              </div>
-
-              <div className="roi-metric-row">
-                <span className="roi-big-metric">
-                  <AnimatedNumber value={kpi.value} prefix={kpi.prefix} suffix={kpi.suffix} delay={0.12 + idx * 0.07} duration={0.9} />
-                </span>
-                <span className="roi-equiv-pill">{kpi.equiv}</span>
-              </div>
-
-              <h3 className="roi-card-title">{kpi.title}</h3>
-              <p className="roi-card-desc">{kpi.desc}</p>
+            <span className="roi-clean-icon">{kpi.icon}</span>
+            <div className="roi-clean-metric" style={{ color: kpi.color }}>
+              <AnimatedNumber value={kpi.value} prefix={kpi.prefix} suffix={kpi.suffix} delay={0.12 + idx * 0.07} duration={0.9} />
             </div>
-
-            <div className="roi-card-tag">
-              <span>✓</span> {kpi.tag}
-            </div>
+            <h3 className="roi-clean-title">{kpi.title}</h3>
+            <p className="roi-clean-sub">{kpi.sub}</p>
           </motion.article>
         ))}
       </div>
 
-      {/* Comparativa Estratégica: Tercerizado vs In-House */}
-      <div className="roi-comparison-wrapper">
-        <motion.div
-          className="roi-model-card external"
-          initial={{ opacity: 0, x: -16 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.45, delay: 0.3 }}
-        >
-          <div className="model-card-header">
-            <span className="model-badge red">MODELO TERCERIZADO (AGENCIA)</span>
-            <h4>Software Factory Externa</h4>
-          </div>
-          <ul className="model-list">
-            <li>
-              <span className="cross-icon">✕</span>
-              <div>
-                <strong>Costos Variables en Dólares:</strong> Cobro por hora, adicionales por cada ajuste menor y fees de mantenimiento mensual obligado.
-              </div>
-            </li>
-            <li>
-              <span className="cross-icon">✕</span>
-              <div>
-                <strong>Burocracia & Espera:</strong> Semanas para cotizar, demoras en tickets y nula respuesta en fines de semana o eventos.
-              </div>
-            </li>
-            <li>
-              <span className="cross-icon">✕</span>
-              <div>
-                <strong>Código Cautivo:</strong> Dependencia técnica forzada, servidores ajenos y falta de conocimiento de la cultura Mi Gusto.
-              </div>
-            </li>
+      <div className="roi-clean-compare">
+        <div className="roi-compare-col external">
+          <h4>Agencia Externa</h4>
+          <ul>
+            <li><span className="cross-icon">✕</span> Costos en USD y fees mensuales</li>
+            <li><span className="cross-icon">✕</span> Semanas de espera y burocracia</li>
+            <li><span className="cross-icon">✕</span> Código y datos cautivos</li>
           </ul>
-        </motion.div>
-
-        <motion.div
-          className="roi-model-card inhouse"
-          initial={{ opacity: 0, x: 16 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.45, delay: 0.35 }}
-        >
-          <div className="model-card-header">
-            <span className="model-badge green">MODELO PROPIO (EQUIPO IN-HOUSE)</span>
-            <h4>Desarrollo Interno Mi Gusto</h4>
-          </div>
-          <ul className="model-list">
-            <li>
-              <span className="check-icon">✓</span>
-              <div>
-                <strong>Inversión Fija y Predecible:</strong> Desarrollo ilimitado de 30 plataformas con amortización directa sobre la estructura interna.
-              </div>
-            </li>
-            <li>
-              <span className="check-icon">✓</span>
-              <div>
-                <strong>Velocidad & Respuesta Viva:</strong> Despliegues en 1 a 3 semanas, soporte inmediato en planta, aperturas y eventos masivos (Lolla).
-              </div>
-            </li>
-            <li>
-              <span className="check-icon">✓</span>
-              <div>
-                <strong>Soberanía Tecnológica 100%:</strong> Todo el código fuente, datos y sistemas son propiedad exclusiva de Mi Gusto.
-              </div>
-            </li>
+        </div>
+        <div className="roi-compare-col inhouse">
+          <h4>Equipo In-House Mi Gusto</h4>
+          <ul>
+            <li><span className="check-icon">✓</span> Inversión fija y predecible</li>
+            <li><span className="check-icon">✓</span> Soporte en vivo, planta y eventos</li>
+            <li><span className="check-icon">✓</span> 100% código y datos propios</li>
           </ul>
-        </motion.div>
+        </div>
       </div>
 
-      {/* Banner inferior de conclusión ejecutiva */}
-      <motion.div
-        className="roi-banner-modern"
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, delay: 0.42 }}
-      >
-        <div className="banner-badge-terminal">
-          <span className="terminal-dot" style={{ background: '#3dd6a5', boxShadow: '0 0 8px #3dd6a5' }} />
-          <span style={{ color: '#3dd6a5' }}>BALANCE FINANCIERO POSITIVO</span>
+      <div className="roi-clean-footer">
+        <div className="milestones-takeaway">
+          <strong>Unidad de alto retorno</strong> · Ahorro permanente · Soberanía tecnológica
         </div>
-        <p className="roi-banner-statement">
-          El equipo no representa un costo operativo, sino una <strong>unidad de alto retorno</strong> que amortizó con creces la inversión operativa de la empresa, generando ahorro permanente y soberanía tecnológica.
-        </p>
-        <div className="roi-quick-actions">
-          <button className="btn-brand" onClick={() => { playSfx('click'); go(SENIORITY_INDEX); }}>
-            ⭐ Ver Seniority →
-          </button>
-        </div>
-      </motion.div>
+        <button className="btn-brand" onClick={() => { playSfx('click'); go(SENIORITY_INDEX); }}>
+          ⭐ Ver Seniority →
+        </button>
+      </div>
     </section>
   );
 }
 
-// Slide: Evolución del Rol & Seniority (Semi Senior Technical Lead)
+// Slide: Evolución del Rol & Seniority (Semi Senior Technical Lead) — Projector-Ready
 function SenioritySlide({ go }) {
   const [tab, setTab] = useState('phases');
 
   return (
-    <section className="slide seniority-slide">
+    <section className="slide seniority-slide seniority-projector">
       <div className="seniority-header">
         <div className="seniority-header-left">
-          <div className="brand-badge">
-            <span className="brand-dot-pulse">
-              <span className="brand-dot-core" style={{ background: '#b070ff', boxShadow: '0 0 8px #b070ff' }} />
-              <span className="brand-dot-ring" style={{ background: 'rgba(176, 112, 255, 0.45)' }} />
-            </span>
-            <span className="brand-badge-company">Mi Gusto</span>
-            <span className="brand-badge-divider">·</span>
-            <span className="brand-badge-label">Desarrollo Profesional & Estructura de Roles</span>
-          </div>
           <h1>
-            Progresión hacia <span>Semi Senior Technical Lead</span>
+            Progresión <span>Semi Senior Technical Lead</span>
           </h1>
-          <p className="seniority-subtitle">
-            {tab === 'phases'
-              ? 'Trayectoria documentada de responsabilidades, autonomía técnica y aporte directo a los objetivos del negocio.'
-              : 'Estructura operativa del equipo de dos: complementariedad técnica, autonomía plena y criterios de liderazgo de RR.HH.'}
-          </p>
         </div>
 
         <div className="seniority-view-switcher">
@@ -792,206 +677,110 @@ function SenioritySlide({ go }) {
             className={`seniority-view-btn ${tab === 'phases' ? 'active' : ''}`}
             onClick={() => { playSfx('click'); setTab('phases'); }}
           >
-            <span>📈</span> 1. Fases de Crecimiento
+            <span>📈</span> 1. Fases
           </button>
           <button
             className={`seniority-view-btn ${tab === 'team' ? 'active' : ''}`}
             onClick={() => { playSfx('click'); setTab('team'); }}
           >
-            <span>👥</span> 2. El Equipo & Criterios RR.HH.
+            <span>👥</span> 2. El Equipo
           </button>
         </div>
       </div>
 
       {tab === 'phases' ? (
-        <div className="seniority-grid">
+        <div className="seniority-clean-grid">
           {seniorityProgression.map((item, idx) => (
             <motion.article
               key={idx}
-              className="seniority-card"
+              className="seniority-clean-card"
               style={{ '--c': item.color }}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.08 + idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
               onMouseEnter={() => playSfx('hover')}
             >
-              <div className="seniority-card-header">
-                <div className="seniority-phase-row">
-                  <div className="seniority-phase-badge">
-                    <span className="phase-num">FASE {item.phase || `0${idx + 1}`}</span>
-                    <span className="phase-year">{item.period}</span>
-                  </div>
-                  <div className="seniority-icon-wrap">{item.icon || '⭐'}</div>
-                </div>
-                <h3 className="seniority-role">{item.role}</h3>
-                <div className="seniority-tag-pill">{item.tag || item.stage}</div>
+              <div className="milestone-clean-top">
+                <span className="milestone-clean-icon">{item.icon || '⭐'}</span>
+                <span className="milestone-clean-phase">FASE {item.phase || `0${idx + 1}`} · {item.period}</span>
               </div>
 
-              <div className="seniority-card-body">
-                <div className="seniority-scope-box">
-                  <span className="scope-label">FOCO & ALCANCE</span>
-                  <p>{item.scope}</p>
-                </div>
+              <h3 className="seniority-clean-role">{item.role}</h3>
 
-                <div className="seniority-achievements-title">Aportes Clave:</div>
-                <ul className="seniority-achievements-list">
-                  {item.achievements?.map((ach, ai) => (
-                    <li key={ai}>
-                      <span className="achievement-check">✓</span>
-                      <span>{ach}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <ul className="seniority-clean-list">
+                {item.achievements?.slice(0, 3).map((ach, ai) => (
+                  <li key={ai}>
+                    <span style={{ color: item.color }}>✓</span>
+                    <span>{ach}</span>
+                  </li>
+                ))}
+              </ul>
             </motion.article>
           ))}
         </div>
       ) : (
-        <div className="seniority-team-wrapper">
-          {/* El Dúo Técnico de Alto Rendimiento */}
-          <div className="team-duo-grid">
+        <div className="seniority-team-clean">
+          <div className="team-duo-clean">
             <motion.div
-              className="team-profile-card profile-backend"
+              className="team-pillar-card"
+              style={{ '--c': '#3dd6a5' }}
               initial={{ opacity: 0, x: -16 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.4, delay: 0.08 }}
             >
-              <div>
-                <div className="profile-top">
-                  <span className="profile-badge">PILAR TÉCNICO 01</span>
-                  <div className="profile-avatar-icon">⚙️</div>
-                </div>
-                <h3 className="profile-name">Arquitectura, Backend & Procesos de Planta</h3>
-                <div className="profile-specialty-pill">Sistemas Críticos & Escalabilidad</div>
-                <div className="profile-stack-chips">
-                  <span>Supabase</span>
-                  <span>PostgreSQL</span>
-                  <span>Python</span>
-                  <span>APIs REST</span>
-                  <span>Offline Sync</span>
-                </div>
-                <ul className="profile-duties-list">
-                  <li><strong>Bases de Datos & Soberanía:</strong> Modelo relacional unificado para locales, franquicias y fábrica.</li>
-                  <li><strong>Industria 4.0 & Procesos:</strong> MES de planta, balanzas y protocolos de calidad bromatológica (INF-D003).</li>
-                  <li><strong>Automatización B2B:</strong> Facturación electrónica desasistida (IAE) y ahorro de cientos de horas de gestión.</li>
-                </ul>
+              <div className="milestone-clean-top">
+                <span className="milestone-clean-icon">⚙️</span>
+                <span className="milestone-clean-phase">PILAR 01 · BACKEND & PLANTA</span>
               </div>
-              <div className="profile-footer-tag">
-                <span>✓</span> Cobertura de Infraestructura & Datos Centrales
+              <h3 className="seniority-clean-role">Arquitectura, Datos & Industria 4.0</h3>
+              <div className="profile-stack-chips">
+                <span>Supabase</span>
+                <span>PostgreSQL</span>
+                <span>Python</span>
+                <span>APIs REST</span>
+                <span>Offline Sync</span>
               </div>
+              <p className="team-pillar-sub">MES de planta · Balanzas · Facturación B2B · Soberanía de datos</p>
             </motion.div>
 
             <motion.div
-              className="team-profile-card profile-frontend"
+              className="team-pillar-card"
+              style={{ '--c': '#38bdf8' }}
               initial={{ opacity: 0, x: 16 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.4, delay: 0.14 }}
             >
-              <div>
-                <div className="profile-top">
-                  <span className="profile-badge">PILAR TÉCNICO 02</span>
-                  <div className="profile-avatar-icon">💻</div>
-                </div>
-                <h3 className="profile-name">Frontend Avanzado, UX & Hardware en Tiendas</h3>
-                <div className="profile-specialty-pill">Experiencia de Usuario & Omnicanalidad</div>
-                <div className="profile-stack-chips">
-                  <span>React</span>
-                  <span>TypeScript</span>
-                  <span>Tailwind CSS</span>
-                  <span>GSAP / Motion</span>
-                  <span>Hardware Táctil</span>
-                </div>
-                <ul className="profile-duties-list">
-                  <li><strong>Ecosistema Web Oficial:</strong> Plataforma institucional (+120k visitas/mes) y campañas de alta concurrencia.</li>
-                  <li><strong>Hardware en Tienda:</strong> Cartelería digital local (ScreenFlow) y tótems interactivos táctiles (MG Games).</li>
-                  <li><strong>Portales de Gestión:</strong> AuditApp con scoring en sucursales y tableros operativos de fácil adopción.</li>
-                </ul>
+              <div className="milestone-clean-top">
+                <span className="milestone-clean-icon">💻</span>
+                <span className="milestone-clean-phase">PILAR 02 · FRONTEND & TIENDAS</span>
               </div>
-              <div className="profile-footer-tag">
-                <span>✓</span> Cobertura de Cliente, Local & Marca
+              <h3 className="seniority-clean-role">UX, Web Oficial & Hardware en Local</h3>
+              <div className="profile-stack-chips">
+                <span>React</span>
+                <span>TypeScript</span>
+                <span>Tailwind CSS</span>
+                <span>GSAP / Motion</span>
+                <span>Hardware Táctil</span>
               </div>
+              <p className="team-pillar-sub">Web +120k visitas · ScreenFlow · Tótems MG Games · AuditApp</p>
             </motion.div>
           </div>
 
-          {/* 4 Criterios y Competencias Clave de RR.HH. */}
-          <div className="hr-competencies-grid">
-            <motion.div
-              className="hr-competency-card"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: 0.2 }}
-            >
-              <div className="hr-icon-badge" style={{ color: '#3dd6a5' }}>🎯</div>
-              <div>
-                <h4>Autonomía Plena (Ownership)</h4>
-                <p>Cero supervisión técnica: detección de necesidades del negocio y entrega de punta a punta.</p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              className="hr-competency-card"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: 0.25 }}
-            >
-              <div className="hr-icon-badge" style={{ color: '#38bdf8' }}>🔄</div>
-              <div>
-                <h4>Cobertura Cruzada (Cero Cuello de Botella)</h4>
-                <p>Ambos dominan la base completa; cualquier urgencia en fábrica o sucursal se atiende de inmediato.</p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              className="hr-competency-card"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: 0.3 }}
-            >
-              <div className="hr-icon-badge" style={{ color: '#ffb020' }}>🛡️</div>
-              <div>
-                <h4>Resolución de Contingencias en Vivo</h4>
-                <p>Soporte presencial y remoto en momentos críticos: Lollapalooza, caídas de red y aperturas comerciales.</p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              className="hr-competency-card"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: 0.35 }}
-            >
-              <div className="hr-icon-badge" style={{ color: '#ff4d4d' }}>📈</div>
-              <div>
-                <h4>Visión Estratégica de Negocio</h4>
-                <p>Software alineado a la rentabilidad, ahorro en licencias externas y eficiencia de los franquiciados.</p>
-              </div>
-            </motion.div>
+          <div className="hr-pills-row">
+            <div className="hr-pill-clean" style={{ '--c': '#3dd6a5' }}><span>🎯</span> Autonomía Plena</div>
+            <div className="hr-pill-clean" style={{ '--c': '#38bdf8' }}><span>🔄</span> Cobertura Cruzada</div>
+            <div className="hr-pill-clean" style={{ '--c': '#ffb020' }}><span>🛡️</span> Soporte en Vivo</div>
+            <div className="hr-pill-clean" style={{ '--c': '#ff4d4d' }}><span>📈</span> Visión de Negocio</div>
           </div>
         </div>
       )}
 
-      {/* Footer Banner */}
-      <div className="seniority-banner-modern">
-        <div className="banner-badge-terminal">
-          <span className="terminal-dot" style={{ background: '#b070ff', boxShadow: '0 0 8px #b070ff' }} />
-          <span style={{ color: '#b070ff' }}>
-            {tab === 'phases' ? 'CRECIMIENTO & ROI' : 'JUSTIFICACIÓN FORMAL DE CATEGORÍA'}
-          </span>
-        </div>
-        <p className="banner-statement">
-          {tab === 'phases' ? (
-            <>
-              Evolución sostenida de <strong>ejecutor fullstack a referente técnico</strong>: capacidad probada para transformar requerimientos de negocio en software productivo robusto sin dependencias externas.
-            </>
-          ) : (
-            <>
-              El equipo ya no opera como ejecutores juniors que reciben tareas: <strong>diseña la arquitectura, toma decisiones de negocio, resuelve contingencias y lidera el ecosistema digital propio de Mi Gusto</strong>.
-            </>
-          )}
-        </p>
-        <div className="banner-kpi-chip" style={{ background: 'rgba(176, 112, 255, 0.1)', borderColor: 'rgba(176, 112, 255, 0.3)', color: '#b070ff' }}>
-          <span>{tab === 'phases' ? 'AUTONOMÍA INTEGRAL COMPROBADA' : 'PROPUESTA: SEMI SENIOR TECHNICAL LEAD'}</span>
-        </div>
+      <div className="milestones-takeaway">
+        {tab === 'phases' ? (
+          <><strong>De ejecutor fullstack a referente técnico</strong> · Autonomía integral comprobada</>
+        ) : (
+          <><strong>Propuesta: Semi Senior Technical Lead</strong> · Liderazgo del ecosistema digital Mi Gusto</>
+        )}
       </div>
     </section>
   );
@@ -1079,121 +868,89 @@ export const roadmapPillars = [
   },
 ];
 
-function VisionSlide({ go }) {
-  const [activePillar, setActivePillar] = useState(null);
+function VisionSlide() {
+  const cleanPillars = [
+    {
+      id: 'bot-guardia',
+      num: '01',
+      horizon: 'Q1–Q2 2027',
+      icon: '🤖',
+      color: '#3dd6a5',
+      title: 'Bot de Guardia IA',
+      sub: 'Resuelve en 1° nivel y avisa por privado',
+      kpi: '24/7 En Guardia',
+    },
+    {
+      id: 'camaras-pedidosya',
+      num: '02',
+      horizon: 'Q2–Q3 2027',
+      icon: '📷',
+      color: '#ff4d4d',
+      title: 'Cámaras PedidosYa',
+      sub: 'Registro en salida contra reclamos falsos o IA',
+      kpi: '0% Fraude Delivery',
+    },
+    {
+      id: 'pos',
+      num: '03',
+      horizon: 'Q3–Q4 2027',
+      icon: '⚡',
+      color: '#ffb020',
+      title: 'POS / ERP en Vivo',
+      sub: 'Fábrica y locales conectados',
+      kpi: '< 200ms Sync',
+    },
+    {
+      id: 'paperless-ops',
+      num: '04',
+      horizon: '2027 Continuo',
+      icon: '🗂️',
+      color: '#5aa9ff',
+      title: 'Empresa Paperless',
+      sub: 'Digitalización de tareas repetitivas y fin del papel',
+      kpi: '0 Papel · 100% Digital',
+    },
+  ];
 
   return (
-    <section className="slide vision-slide">
+    <section className="slide vision-slide vision-projector">
       <header className="vision-header">
-        <div className="brand-badge">
-          <span className="brand-dot-pulse">
-            <span className="brand-dot-core" style={{ background: '#3dd6a5', boxShadow: '0 0 8px #3dd6a5' }} />
-            <span className="brand-dot-ring" style={{ background: 'rgba(61, 214, 165, 0.45)' }} />
-          </span>
-          <span className="brand-badge-company">Mi Gusto</span>
-          <span className="brand-badge-divider">·</span>
-          <span className="brand-badge-label">Hoja de Ruta Tecnológica 2026 – 2027</span>
-        </div>
         <h1>
-          Visión 2026—2027: <span>El Próximo Salto de Escala</span>
+          Visión 2027: <span>Próximo Salto de Escala</span>
         </h1>
-        <p className="vision-subtitle">
-          De herramientas operativas a una plataforma omnicanal líder: 4 pilares estratégicos diseñados para multiplicar la rentabilidad, eliminar intermediarios externos y acompañar la expansión nacional de Mi Gusto.
-        </p>
       </header>
 
-      {/* 4 Pilares del Roadmap */}
-      <div className="vision-pillars-grid">
-        {roadmapPillars.map((p, idx) => {
-          const isSelected = activePillar === p.id;
-          return (
-            <motion.div
-              key={p.id}
-              className={`vision-pillar-card ${isSelected ? 'selected' : ''}`}
-              style={{ '--c': p.color }}
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.42, delay: 0.08 + idx * 0.07, ease: [0.2, 0.8, 0.2, 1] }}
-              onClick={() => {
-                playSfx('click');
-                setActivePillar((prev) => (prev === p.id ? null : p.id));
-              }}
-              onMouseEnter={() => playSfx('hover')}
-            >
-              <div className="vpc-header">
-                <div className="vpc-num-badge">
-                  <span>PILAR {p.num}</span>
-                  <span className="vpc-horizon">{p.horizon}</span>
-                </div>
-                <div className="vpc-icon-box">{p.icon}</div>
-              </div>
+      <div className="vision-clean-grid">
+        {cleanPillars.map((p, idx) => (
+          <motion.article
+            key={p.id}
+            className="milestone-card milestone-card-clean"
+            style={{ '--c': p.color }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.08 + idx * 0.07, ease: [0.16, 1, 0.3, 1] }}
+            onMouseEnter={() => playSfx('hover')}
+          >
+            <div className="milestone-clean-top">
+              <span className="milestone-clean-icon">{p.icon}</span>
+              <span className="milestone-clean-phase">{p.num} · {p.horizon}</span>
+            </div>
 
-              <div className="vpc-title-box">
-                <h3>{p.title}</h3>
-                <span className="vpc-subtitle">{p.subtitle}</span>
-              </div>
+            <div className="milestone-clean-main">
+              <h3 className="milestone-clean-title">{p.title}</h3>
+              <p className="milestone-clean-sub">{p.sub}</p>
+            </div>
 
-              <div className="vpc-kpi-chip">
-                <span className="vpc-kpi-value">{p.kpi}</span>
-                <span className="vpc-kpi-label">{p.kpiLabel}</span>
-              </div>
-
-              <p className="vpc-desc">{p.desc}</p>
-
-              <div className="vpc-deliverables-box">
-                <div className="vpc-box-title">Entregables Clave:</div>
-                <ul className="vpc-deliverables-list">
-                  {p.deliverables.map((d, dIdx) => (
-                    <li key={dIdx}>
-                      <span className="vpc-bullet" style={{ color: p.color }}>✓</span>
-                      <span>{d}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="vpc-tech-tags">
-                {p.tech.map((t) => (
-                  <span key={t} className="vpc-tag">{t}</span>
-                ))}
-              </div>
-            </motion.div>
-          );
-        })}
+            <div className="milestone-clean-kpi" style={{ color: p.color }}>
+              {p.kpi}
+            </div>
+          </motion.article>
+        ))}
       </div>
 
-      {/* Strategic Call to Action / Cierre de Negocio */}
-      <motion.div
-        className="vision-executive-banner"
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, delay: 0.4 }}
-      >
-        <div className="veb-left">
-          <div className="banner-badge-terminal">
-            <span className="terminal-dot" style={{ background: '#ffb020', boxShadow: '0 0 8px #ffb020' }} />
-            <span style={{ color: '#ffb020' }}>LIDERAZGO TÉCNICO & CONTINUIDAD DE NEGOCIO</span>
-          </div>
-          <p className="veb-statement">
-            Ejecutar esta visión mediante agencias externas costaría <strong>+$120.000 USD</strong> y meses de inducción con alto riesgo de desvío. El equipo actual posee el <strong>know-how operativo integral</strong>, la <strong>confianza de las áreas clave</strong> y la <strong>velocidad probada (30 sistemas en producción)</strong> para liderar esta transformación como <strong>Semi Senior Technical Leads</strong>.
-          </p>
-        </div>
-
-        <div className="veb-kpis">
-          <div className="veb-kpi-item">
-            <span className="veb-kpi-val">3x</span>
-            <span className="veb-kpi-sub">Velocidad frente a agencias</span>
-          </div>
-          <div className="veb-kpi-item highlight">
-            <span className="veb-kpi-val">$0</span>
-            <span className="veb-kpi-sub">Fricción de inducción</span>
-          </div>
-          <div className="veb-kpi-item">
-            <span className="veb-kpi-val">100%</span>
-            <span className="veb-kpi-sub">Alineación con Mi Gusto</span>
-          </div>
-        </div>
-      </motion.div>
+      <div className="milestones-takeaway">
+        <strong>+$120k USD de ahorro vs agencias</strong> · 3x más rápido · 100% alineado a Mi Gusto
+      </div>
     </section>
   );
 }
@@ -1203,67 +960,50 @@ const milestoneMeta = [
     year: '2025',
     phase: '01',
     color: '#ff4d4d',
-    tag: 'Web & Marca',
-    highlights: ['Sitio Web Oficial React', 'Identidad & CDN Global'],
-    scope: 'Fundación del ecosistema digital',
+    shortTitle: 'Ecosistema Digital',
+    shortSub: 'Web oficial e identidad',
     kpi: '+120k visitas/mes',
   },
   {
     year: '2025',
     phase: '02',
     color: '#ffb020',
-    tag: 'Marketing Masivo',
-    highlights: ['Alianza Flamin Hot & IAE', 'Tráfico masivo concurrente'],
-    scope: 'Tráfico viral & co-branding',
-    kpi: 'Alta concurrencia',
+    shortTitle: 'Campañas Masivas',
+    shortSub: "Flamin' Hot e IAE",
+    kpi: '+25k usuarios',
   },
   {
     year: '2026',
     phase: '03',
     color: '#b070ff',
-    tag: 'Innovación en Tiendas',
-    highlights: ['Tótems táctiles MG Games', 'Llamadores realtime cocina'],
-    scope: 'Hardware táctil & interactivos',
+    shortTitle: 'Tótems & Locales',
+    shortSub: 'MG Games y llamadores',
     kpi: 'Hardware en local',
   },
   {
     year: '2026',
     phase: '04',
     color: '#3dd6a5',
-    tag: 'Industria 4.0',
-    highlights: ['MES de planta industrial', 'Logística Orbital con GPS'],
-    scope: 'Producción nuclear & stock',
-    kpi: 'Industria & Logística',
+    shortTitle: 'Industria 4.0',
+    shortSub: 'MES planta y GPS Orbital',
+    kpi: 'Planta en vivo',
   },
   {
     year: '2026',
     phase: '05',
     color: '#38bdf8',
-    tag: 'Calidad & Personas',
-    highlights: ['MG Capacitaciones BPM', 'AuditApp scoring sucursales'],
-    scope: 'Auditoría en vivo y calidad',
-    kpi: 'Gobierno operativo',
+    shortTitle: 'Calidad & BPM',
+    shortSub: 'Capacitación y AuditApp',
+    kpi: 'Auditoría real-time',
   },
 ];
 
-// Slide 3: Hitos Estratégicos de la Empresa (2025 - 2026)
+// Slide 3: Hitos Estratégicos de la Empresa (2025 - 2026) — Projector-Ready
 function MilestonesSlide() {
   return (
-    <section className="slide milestones-slide">
+    <section className="slide milestones-slide milestones-projector">
       <header className="milestones-header">
-        <div className="brand-badge">
-          <span className="brand-dot-pulse">
-            <span className="brand-dot-core" />
-            <span className="brand-dot-ring" />
-          </span>
-          <span className="brand-badge-company">Mi Gusto</span>
-          <span className="brand-badge-divider">·</span>
-          <span className="brand-badge-label">Alineación Estratégica & Impacto Organizacional</span>
-        </div>
-        <h1>Hitos Clave de Mi Gusto <span>(2025 – 2026)</span></h1>
-        <p className="lead">
-          De soluciones puntuales a la digitalización integral: cómo el desarrollo in-house acompañó y potenció cada meta estratégica.
-        </p>
+        <h1>Hitos Clave <span>2025 – 2026</span></h1>
       </header>
 
       <div className="milestones-track-wrapper">
@@ -1273,16 +1013,14 @@ function MilestonesSlide() {
               <span className="brand-dot-core" style={{ background: '#ff4d4d', boxShadow: '0 0 8px #ff4d4d' }} />
               <span className="brand-dot-ring" style={{ background: 'rgba(255, 77, 77, 0.45)' }} />
             </span>
-            <span className="capsule-title"><strong>2025</strong> · Ecosistema Digital & Marketing Masivo</span>
-            <span className="capsule-count">2 Hitos</span>
+            <span className="capsule-title"><strong>2025</strong> · Fundación Digital</span>
           </div>
           <div className="year-capsule y2026">
             <span className="brand-dot-pulse">
               <span className="brand-dot-core" style={{ background: '#3dd6a5', boxShadow: '0 0 8px #3dd6a5' }} />
               <span className="brand-dot-ring" style={{ background: 'rgba(61, 214, 165, 0.45)' }} />
             </span>
-            <span className="capsule-title"><strong>2026</strong> · Escalamiento, Industria 4.0 & Operaciones en Vivo</span>
-            <span className="capsule-count">3 Hitos</span>
+            <span className="capsule-title"><strong>2026</strong> · Escala & Industria 4.0</span>
           </div>
         </div>
 
@@ -1292,52 +1030,25 @@ function MilestonesSlide() {
             return (
               <motion.article
                 key={m.id}
-                className="milestone-card"
+                className="milestone-card milestone-card-clean"
                 style={{ '--c': meta.color }}
                 initial={{ opacity: 0, y: 22 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.12 + idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.45, delay: 0.1 + idx * 0.07, ease: [0.16, 1, 0.3, 1] }}
                 onMouseEnter={() => playSfx('hover')}
               >
-                <div className="milestone-card-body">
-                  <div className="milestone-top">
-                    <div className="milestone-phase">
-                      <span className="phase-num">{meta.phase}</span>
-                      <span className="phase-year">{meta.year}</span>
-                    </div>
-                    <div className="milestone-icon-wrap">
-                      <span className="milestone-icon">{m.icon}</span>
-                    </div>
-                  </div>
-
-                  <div className="milestone-meta">
-                    <span className="milestone-cat" style={{ color: meta.color }}>
-                      {m.category}
-                    </span>
-                    <span className="milestone-date">📅 {fmtDate(m.date)}</span>
-                  </div>
-
-                  <h3 className="milestone-title">{m.title}</h3>
-                  <p className="milestone-desc">{m.desc}</p>
-
-                  {meta.highlights && (
-                    <ul className="milestone-deliverables">
-                      {meta.highlights.map((h, hi) => (
-                        <li key={hi}>
-                          <span className="deliverable-bullet" style={{ color: meta.color }}>✓</span>
-                          <span>{h}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                <div className="milestone-clean-top">
+                  <span className="milestone-clean-icon">{m.icon}</span>
+                  <span className="milestone-clean-phase">{meta.phase} · {meta.year}</span>
                 </div>
 
-                <div className="milestone-footer">
-                  <div className="milestone-scope">
-                    <span className="scope-dot" style={{ background: meta.color }} />
-                    <span>{meta.scope}</span>
-                  </div>
-                  {meta.kpi && <span className="milestone-kpi">{meta.kpi}</span>}
+                <div className="milestone-clean-main">
+                  <h3 className="milestone-clean-title">{meta.shortTitle || m.title}</h3>
+                  <p className="milestone-clean-sub">{meta.shortSub}</p>
+                </div>
+
+                <div className="milestone-clean-kpi" style={{ color: meta.color }}>
+                  {meta.kpi}
                 </div>
               </motion.article>
             );
@@ -1345,17 +1056,8 @@ function MilestonesSlide() {
         </div>
       </div>
 
-      <div className="milestones-banner-modern">
-        <div className="banner-badge-terminal">
-          <span className="terminal-dot" />
-          <span>MODELO OPERATIVO</span>
-        </div>
-        <p className="banner-statement">
-          Cada hito se sostuvo en software desarrollado <strong>100% in-house</strong>: autonomía arquitectónica, cero costo de licencias externas y adaptabilidad inmediata al ritmo de la empresa.
-        </p>
-        <div className="banner-kpi-chip">
-          <span>AGILIDAD & CONTROL TOTAL</span>
-        </div>
+      <div className="milestones-takeaway">
+        <strong>100% desarrollo in-house</strong> · Cero licencias externas · Escalamiento propio
       </div>
     </section>
   );
@@ -1596,7 +1298,7 @@ function ProjectSlide({ p, i, go, execMode }) {
         case 'top':
           return {
             x: paused ? 24 : 16,
-            y: paused ? -235 : -220,
+            y: paused ? -395 : -365,
             rotate: paused ? 5 : 3.5,
             scale: paused ? 0.86 : 0.82,
             opacity: paused ? 0.72 : 0.45,
@@ -1614,7 +1316,7 @@ function ProjectSlide({ p, i, go, execMode }) {
         case 'bottom':
           return {
             x: paused ? -12 : -8,
-            y: paused ? 235 : 220,
+            y: paused ? 395 : 365,
             rotate: paused ? -4 : -2.5,
             scale: paused ? 0.86 : 0.82,
             opacity: paused ? 0.72 : 0.45,
@@ -1628,7 +1330,7 @@ function ProjectSlide({ p, i, go, execMode }) {
       case 'top':
         return {
           x: paused ? 32 : 24,
-          y: paused ? -270 : -250,
+          y: paused ? -480 : -445,
           rotate: paused ? 5.5 : 4,
           scale: paused ? 0.88 : 0.84,
           opacity: paused ? 0.72 : 0.45,
@@ -1646,7 +1348,7 @@ function ProjectSlide({ p, i, go, execMode }) {
       case 'bottom':
         return {
           x: paused ? -8 : -4,
-          y: paused ? 270 : 250,
+          y: paused ? 480 : 445,
           rotate: paused ? -3 : -2,
           scale: paused ? 0.88 : 0.84,
           opacity: paused ? 0.72 : 0.45,
@@ -1820,6 +1522,8 @@ function ProjectSlide({ p, i, go, execMode }) {
                   <motion.div
                     key={item.virtualIndex}
                     className={`stack-card ${item.isVertical ? 'is-vertical' : 'is-horizontal'} ${
+                      p.id === 'crunchy' ? 'is-portrait-wide' : ''
+                    } ${
                       item.slot === 'center'
                         ? 'card-layer-center'
                         : item.slot === 'top'
