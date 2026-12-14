@@ -3915,3 +3915,523 @@ h2 { font-size: clamp(2.2rem, 4.5vw, 4rem); margin: 0 0 .5rem; letter-spacing: -
 }
 
 
+
+
+/* ============================================================
+   Analista de Sistemas — Toolbar & Customizable Editor Modal
+   ============================================================ */
+.analyst-toolbar {
+  position: absolute;
+  top: clamp(16px, 2.4vh, 26px);
+  left: clamp(28px, 5.5vw, 64px);
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(18, 14, 16, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+}
+
+.analyst-role-pill {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #e6e6e6;
+  padding: 0 8px;
+}
+
+.analyst-tool-btn {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.analyst-tool-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-1px);
+}
+
+.analyst-tool-btn.danger:hover {
+  background: rgba(255, 77, 77, 0.28);
+  border-color: #ff4d4d;
+}
+
+.analyst-empty-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  cursor: pointer;
+}
+
+.analyst-add-photo-hint {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #cfcfcf;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.analyst-empty-visual:hover .analyst-add-photo-hint {
+  border-color: var(--c);
+  color: #fff;
+}
+
+/* Editor Modal */
+.analyst-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(8, 6, 10, 0.78);
+  backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.analyst-modal {
+  width: min(680px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 22px;
+  background: #151113;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
+  padding: 1.5rem 1.7rem;
+  color: #fff;
+}
+
+.analyst-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+}
+
+.analyst-modal-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.analyst-modal-close {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.analyst-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.analyst-modal-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #c8c8c8;
+  flex: 1;
+}
+
+.analyst-modal-form input,
+.analyst-modal-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font: inherit;
+  font-size: 0.92rem;
+  outline: none;
+}
+
+.analyst-modal-form input:focus,
+.analyst-modal-form textarea:focus {
+  border-color: #ff4d4d;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.analyst-form-row {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.analyst-color-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 38px;
+}
+
+.color-dot-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.color-dot-btn.active {
+  border-color: #fff;
+  transform: scale(1.18);
+}
+
+.analyst-photos-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.9rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.analyst-photos-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #e0e0e0;
+}
+
+.analyst-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #fff !important;
+  cursor: pointer;
+  font-size: 0.82rem !important;
+  flex: none !important;
+}
+
+.analyst-url-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.analyst-thumbs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+
+.analyst-thumb-item {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.analyst-thumb-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.analyst-thumb-item button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.analyst-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+}
+
+
+/* ============================================================
+   Analista de Sistemas — Inline Editing Directly on Slide
+   ============================================================ */
+.analyst-tool-btn.active-save {
+  background: rgba(61, 214, 165, 0.22);
+  border-color: #3dd6a5;
+  color: #3dd6a5;
+}
+
+.analyst-toolbar-colors {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px;
+}
+
+.color-dot-btn.sm {
+  width: 18px;
+  height: 18px;
+}
+
+.inline-input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px dashed rgba(255, 255, 255, 0.26);
+  border-radius: 10px;
+  color: inherit;
+  font: inherit;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+  box-sizing: border-box;
+}
+
+.inline-input:focus {
+  border-style: solid;
+  border-color: var(--c);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.inline-edit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+}
+
+.emoji-input {
+  width: 32px;
+  text-align: center;
+  padding: 2px;
+  border-radius: 6px;
+}
+
+.cat-input {
+  width: 185px;
+  padding: 2px 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.inline-year-input {
+  width: 96px;
+  text-align: center;
+  padding: 4px 8px;
+}
+
+.inline-badge-input {
+  width: 190px;
+  padding: 4px 10px;
+}
+
+.inline-h2 {
+  width: 100%;
+  font-family: 'Plus Jakarta Sans', 'Outfit', system-ui, -apple-system, sans-serif;
+  font-size: clamp(2.4rem, 3.6vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: #fff;
+  padding: 4px 10px;
+  margin: 0.25rem 0 0.45rem;
+}
+
+.inline-tagline {
+  width: 100%;
+  font-size: clamp(1.1rem, 1.35vw, 1.4rem);
+  font-weight: 600;
+  color: var(--c);
+  padding: 4px 10px;
+  margin: 0 0 0.85rem;
+}
+
+.inline-desc {
+  width: 100%;
+  font-size: clamp(0.98rem, 1.15vw, 1.18rem);
+  line-height: 1.5;
+  color: #d4d4d4;
+  padding: 8px 10px;
+  margin: 0 0 1rem;
+  resize: vertical;
+}
+
+.inline-impact-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  width: 210px;
+}
+
+.inline-impact-sub {
+  font-size: 0.78rem;
+  padding: 3px 8px;
+  width: 165px;
+}
+
+.inline-metric-pill {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #3dd6a5;
+  padding: 4px 10px;
+  width: 150px;
+}
+
+.inline-impact-desc {
+  width: 100%;
+  font-size: 0.92rem;
+  color: #e0e0e0;
+  padding: 5px 10px;
+  margin-top: 6px;
+}
+
+/* Inline Right Column Photo Manager */
+.inline-photos-panel {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1.5px dashed rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(12px);
+}
+
+.inline-photos-top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.inline-url-group {
+  flex: 1;
+  display: flex;
+  gap: 0.45rem;
+  min-width: 220px;
+}
+
+.inline-url-input {
+  flex: 1;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.inline-url-input:focus {
+  border-color: var(--c);
+}
+
+.inline-photos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 0.85rem;
+  max-height: 46vh;
+  overflow-y: auto;
+}
+
+.inline-photo-card {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #120e10;
+}
+
+.inline-photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.inline-photo-num {
+  position: absolute;
+  bottom: 6px;
+  left: 8px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+}
+
+.inline-photo-del {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(220, 38, 38, 0.88);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.inline-photos-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 280px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1.5px dashed rgba(255, 255, 255, 0.22);
+  color: #d0d0d0;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.inline-photos-dropzone:hover {
+  border-color: var(--c);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.dropzone-icon {
+  font-size: 2.6rem;
+}

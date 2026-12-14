@@ -1,0 +1,34 @@
+[
+  {
+    "id": "analyst-1",
+    "category": "INFRAESTRUCTURA & SOPORTE",
+    "emoji": "🖥️",
+    "color": "#38bdf8",
+    "year": "2025 – 2026",
+    "badge": "Continuidad Operativa 24/7",
+    "title": "Gestión de Sistemas & Infraestructura",
+    "tagline": "Soporte integral en planta, oficinas y sucursales",
+    "desc": "Relevamiento técnico, mantenimiento preventivo, resolución de incidentes críticos y administración de equipamiento, redes y sistemas internos para garantizar la operación continua de Mi Gusto.",
+    "impactLabel": "DISPONIBILIDAD OPERATIVA",
+    "impactMetric": "99.9%",
+    "impactSub": "Resolución ágil de incidentes",
+    "impactText": "Reducción de tiempos muertos en sucursales, planta de producción y eventos masivos.",
+    "images": []
+  },
+  {
+    "id": "analyst-2",
+    "category": "PROCESOS & RELEVAMIENTO",
+    "emoji": "📊",
+    "color": "#3dd6a5",
+    "year": "2025 – 2026",
+    "badge": "Análisis Funcional",
+    "title": "Relevamiento & Optimización de Procesos",
+    "tagline": "De necesidades operativas a soluciones concretas",
+    "desc": "Trabajo directo con áreas de Producción, Calidad, Logística y Marketing para relevar cuellos de botella, documentar flujos de trabajo y definir requerimientos funcionales claros.",
+    "impactLabel": "EFICIENCIA INTER-ÁREAS",
+    "impactMetric": "+10 áreas",
+    "impactSub": "Acompañamiento continuo",
+    "impactText": "Estandarización de circuitos operativos y traducción directa de requerimientos a tecnología.",
+    "images": []
+  }
+]

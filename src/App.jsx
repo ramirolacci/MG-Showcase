@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback, useMemo, useRef } from 'react';
 import { motion, AnimatePresence, LayoutGroup } from 'motion/react';
 import { sorted, categories, images, companyMilestones, seniorityProgression } from './projects';
+import { AnalystSlideView, createEmptyAnalystSlide, fetchAnalystSlides, loadAnalystSlides, saveAnalystSlides } from './AnalystSection';
 import './App.css';
 
 const MONTHS = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
@@ -1804,14 +1805,37 @@ export default function App() {
   const [grid, setGrid] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [execMode, setExecMode] = useState(false);
+  const [analystMode, setAnalystMode] = useState(false);
+  const [analystSlides, setAnalystSlides] = useState(() => loadAnalystSlides());
+  const [analystLoaded, setAnalystLoaded] = useState(false);
+  const [analystIdx, setAnalystIdx] = useState(0);
+  const [analystEditing, setAnalystEditing] = useState(false);
+
+  useEffect(() => {
+    fetchAnalystSlides().then((loaded) => {
+      setAnalystSlides(loaded);
+      setAnalystLoaded(true);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!analystLoaded) return;
+    saveAnalystSlides(analystSlides);
+  }, [analystSlides, analystLoaded]);
 
   const go = useCallback((n) => {
+    setAnalystMode(false);
+    setAnalystEditing(false);
     setIdx(Math.max(0, Math.min(TOTAL - 1, n)));
     setGrid(false);
     playSfx('slide');
   }, []);
 
   const goNext = useCallback(() => {
+    if (analystMode) {
+      setAnalystIdx((i) => Math.min(analystSlides.length - 1, i + 1));
+      return;
+    }
     if (execMode) {
       const currPos = EXEC_SLIDES.indexOf(idx);
       if (currPos !== -1 && currPos < EXEC_SLIDES.length - 1) {
@@ -1825,9 +1849,13 @@ export default function App() {
     } else {
       go(idx + 1);
     }
-  }, [execMode, idx, go]);
+  }, [analystMode, analystSlides.length, execMode, idx, go]);
 
   const goPrev = useCallback(() => {
+    if (analystMode) {
+      setAnalystIdx((i) => Math.max(0, i - 1));
+      return;
+    }
     if (execMode) {
       const currPos = EXEC_SLIDES.indexOf(idx);
       if (currPos > 0) {
@@ -1841,10 +1869,11 @@ export default function App() {
     } else {
       go(idx - 1);
     }
-  }, [execMode, idx, go]);
+  }, [analystMode, execMode, idx, go]);
 
   useEffect(() => {
     const onKey = (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
       if (['ArrowRight', ' '].includes(e.key)) { e.preventDefault(); goNext(); }
       else if (e.key === 'ArrowLeft') goPrev();
       else if (['ArrowDown', 'ArrowUp'].includes(e.key)) {
@@ -1875,6 +1904,7 @@ export default function App() {
       else if (e.key.toLowerCase() === 'r') go(ROI_INDEX);
       else if (e.key.toLowerCase() === 's') go(SENIORITY_INDEX);
       else if (e.key.toLowerCase() === 'v') go(VISION_INDEX);
+      else if (e.key.toLowerCase() === 'a') { setAnalystMode(true); setGrid(false); }
       else if (e.key.toLowerCase() === 'g' || e.key === 'Escape') setGrid((g) => !g);
       else if (e.key.toLowerCase() === 'f') {
         if (document.fullscreenElement) {
@@ -1888,8 +1918,50 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [idx, go, goNext, goPrev]);
 
+  const handleUpdateAnalystSlide = (updater) => {
+    const safeIdx = Math.min(analystIdx, analystSlides.length - 1);
+    setAnalystSlides((prev) =>
+      prev.map((s, i) => (i === safeIdx ? (typeof updater === 'function' ? updater(s) : updater) : s))
+    );
+  };
+
+  const handleNewAnalystSlide = () => {
+    const created = createEmptyAnalystSlide();
+    setAnalystSlides((prev) => {
+      const next = [...prev, created];
+      setAnalystIdx(next.length - 1);
+      return next;
+    });
+    setAnalystEditing(true);
+  };
+
+  const handleDeleteAnalystSlide = () => {
+    if (analystSlides.length <= 1) return;
+    const current = analystSlides[analystIdx];
+    if (!window.confirm(`¿Eliminar la diapositiva "${current?.title}"?`)) return;
+    setAnalystSlides((prev) => prev.filter((_, i) => i !== analystIdx));
+    setAnalystIdx((i) => Math.max(0, i - 1));
+    setAnalystEditing(false);
+  };
+
   let content;
-  if (idx === 0) content = <Cover go={go} />;
+  if (analystMode) {
+    const safeIdx = Math.min(analystIdx, analystSlides.length - 1);
+    const currentAnalystSlide = analystSlides[safeIdx] || analystSlides[0];
+    content = (
+      <AnalystSlideView
+        slide={currentAnalystSlide}
+        index={safeIdx}
+        total={analystSlides.length}
+        isEditing={analystEditing}
+        onToggleEdit={() => setAnalystEditing((v) => !v)}
+        onUpdateSlide={handleUpdateAnalystSlide}
+        onNewSlide={handleNewAnalystSlide}
+        onDeleteSlide={handleDeleteAnalystSlide}
+      />
+    );
+  }
+  else if (idx === 0) content = <Cover go={go} />;
   else if (idx === 1) content = <Timeline go={go} />;
   else if (idx === 2) content = <MilestonesSlide go={go} />;
   else if (idx >= FIRST_2025_INDEX && idx < ROI_INDEX) {
@@ -1928,7 +2000,7 @@ export default function App() {
       <div className="stage">
         <AnimatePresence mode="wait">
           <motion.div
-            key={idx}
+            key={analystMode ? `analyst-${analystIdx}` : idx}
             className="stage-motion-wrap"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -2140,8 +2212,8 @@ export default function App() {
             )}
             <span className="dock-btn-label"><span>⭐</span> Seniority</span>
           </button>
-          <button id="btn-vision" className={idx === VISION_INDEX ? 'active' : ''} onClick={() => go(VISION_INDEX)}>
-            {idx === VISION_INDEX && (
+          <button id="btn-vision" className={!analystMode && idx === VISION_INDEX ? 'active' : ''} onClick={() => go(VISION_INDEX)}>
+            {!analystMode && idx === VISION_INDEX && (
               <motion.div
                 layoutId="dockLavaBubble"
                 className="dock-lava-bubble"
@@ -2150,10 +2222,37 @@ export default function App() {
             )}
             <span className="dock-btn-label"><span>🚀</span> Visión 2027</span>
           </button>
+          <button
+            id="btn-analyst"
+            className={analystMode ? 'active' : ''}
+            onClick={() => {
+              setAnalystMode(true);
+              setGrid(false);
+              playSfx('slide');
+            }}
+            title="Sección Analista de Sistemas (Atajo: A)"
+          >
+            {analystMode && (
+              <motion.div
+                layoutId="dockLavaBubble"
+                className="dock-lava-bubble"
+                transition={{ type: 'spring', stiffness: 350, damping: 26, mass: 0.75 }}
+              />
+            )}
+            <span className="dock-btn-label"><span>🧠</span> Analista</span>
+          </button>
           <span className="counter">
-            <strong className="counter-current">{execMode ? Math.max(1, EXEC_SLIDES.indexOf(idx) + 1) : idx + 1}</strong>
+            <strong className="counter-current">
+              {analystMode
+                ? analystIdx + 1
+                : execMode
+                ? Math.max(1, EXEC_SLIDES.indexOf(idx) + 1)
+                : idx + 1}
+            </strong>
             <span className="counter-sep">/</span>
-            <span className="counter-total">{execMode ? EXEC_SLIDES.length : TOTAL}</span>
+            <span className="counter-total">
+              {analystMode ? analystSlides.length : execMode ? EXEC_SLIDES.length : TOTAL}
+            </span>
           </span>
           <button id="next" className="btn-nav" onClick={goNext} aria-label="Siguiente">→</button>
         </nav>
@@ -2161,7 +2260,11 @@ export default function App() {
       <motion.div
         className="progress"
         initial={false}
-        animate={{ width: `${((idx + 1) / TOTAL) * 100}%` }}
+        animate={{
+          width: analystMode
+            ? `${((analystIdx + 1) / Math.max(1, analystSlides.length)) * 100}%`
+            : `${((idx + 1) / TOTAL) * 100}%`,
+        }}
         transition={{ duration: 0.35, ease: 'easeOut' }}
       />
     </main>
